@@ -1,0 +1,28 @@
+peripherals:
+  - name: i2c_control
+    type: i2c
+    config:
+      port: 0
+      pins: {sda: 8, scl: 9}
+      enable_internal_pullup: true
+  - name: spi_storage_eth
+    type: spi
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        mosi_io_num: 11
+        miso_io_num: 13
+        sclk_io_num: 12
+        max_transfer_sz: 4096
+  - name: uart_rs485
+    type: uart
+    config:
+      uart_num: 1
+      rx_buffer_size: 1024
+      tx_buffer_size: 1024
+      tx_io_num: 44
+      rx_io_num: 43
+      uart_mode: UART_MODE_UART
+      uart_config:
+        # Product test default; match the external converter to 115200 8N1.
+        baud_rate: 115200

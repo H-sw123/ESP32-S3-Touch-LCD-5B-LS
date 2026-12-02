@@ -1,93 +1,83 @@
-# ESP32-S3-Touch-LCD-5B-LS
+<div align="center">
+  <h1>ESP32-S3-Touch-LCD-5-LS</h1>
+  <p><strong>Custom ESP32-S3 5-inch 1024×600 touch development board with W5500 Ethernet</strong></p>
+  <p><strong>English</strong> | <a href="README_ZH.md">简体中文</a></p>
+  <p><a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a></p>
+  <p>
+    <a href="https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-5.htm">🛒 Base Product</a> &middot;
+    <a href="#quick-start">📦 Firmware</a> &middot;
+    <a href="examples/esp-idf/">🧩 ESP-IDF</a> &middot;
+    <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
+    <a href="examples/esp-idf/01_board_test/README.md">📖 Documentation</a>
+  </p>
+</div>
 
+---
 
+## ✨ Overview
 
-## Getting started
+This repository provides ESP-IDF and Arduino board tests for the LS customization of ESP32-S3-Touch-LCD-5, with W5500 Ethernet and a 1024×600 display. The linked shop page describes the base model; use this repository's schematic and board definitions for the custom hardware.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+| Feature | Device / interface |
+| --- | --- |
+| MCU | ESP32-S3-WROOM-1-N16R8 |
+| Memory | 16 MB Flash, 8 MB OPI PSRAM |
+| Display | 5-inch, 1024×600, RGB565 parallel RGB |
+| Touch | GT911, I2C |
+| Ethernet / storage | W5500 / microSD, shared SPI |
+| Industrial interfaces | SP3485 RS485, TJA1051T/3 CAN |
+| RTC / IO expander | PCF85063 / CH422G |
+| ESP-IDF board support | esp_board_manager + shared product component waveshare_esp_boards |
+| Arduino display | ESP32_Display_Panel + LVGL 9 |
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+<a id="quick-start"></a>
 
-## Add your files
+## 📦 Quick Start
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Source examples are available; no factory firmware download is registered in this repository.
 
-```
-cd existing_repo
-git remote add origin http://192.168.1.91/shiwei/esp32-s3-touch-lcd-5b-ls.git
-git branch -M main
-git push -uf origin main
-```
+1. Prepare the board, a USB data cable, a FAT32 microSD card, and Ethernet connected to a DHCP router.
+2. For the bridge test, connect an RS232/485/422 TO CAN converter in transparent mode: RS485 115200 8N1, CAN 250 kbit/s, standard ID `0x678`.
+3. Choose an ESP-IDF or Arduino example below and follow its setup and flashing instructions.
+4. Read the automatic test results on the display; use `Tools / Details` for details, clock setting, throughput tests, and retries.
 
-## Integrate with your tools
+## 🧪 Examples
 
-* [Set up project integrations](http://192.168.1.91/shiwei/esp32-s3-touch-lcd-5b-ls/-/settings/integrations)
+### ESP-IDF
 
-## Collaborate with your team
+| Example | Main feature |
+| --- | --- |
+| [01_board_test](examples/esp-idf/01_board_test/) | Automatic system, I2C, RTC, SD, Ethernet, RS485/CAN and Wi-Fi tests with touch interaction |
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Arduino
 
-## Test and Deploy
+| Example | Main feature |
+| --- | --- |
+| [01_board_test](examples/arduino/examples/01_board_test/) | Shared test UI with Arduino display and touch initialization |
 
-Use the built-in continuous integration in GitLab.
+Startup prints the GT911 configuration, automatically converts a valid 800×480 profile to 1024×600, and verifies the complete readback; a matching profile is left unchanged. An invalid RTC receives a factory test time; set the actual time using the screen.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## 🛠️ Development Environment
 
-***
+| Framework | Version | Examples |
+| --- | --- | ---: |
+| ESP-IDF | v5.5.5, v6.1 | 1 |
+| Arduino-ESP32 | 3.3.12 | 1 |
 
-# Editing this README
+See [product configuration](.github/product.json) for framework versions and the complete Arduino FQBN.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## 📚 Resources
 
-## Suggestions for a good README
+- [Custom board V1.2 schematic](hardware/schematic/ESP32-S3-Touch-LCD-5-LS-Schematic-V1.2.pdf)
+- [Base model product page](https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-5.htm)
+- [Base model documentation (Chinese)](https://docs.waveshare.net/ESP32-S3-Touch-LCD-5/)
+- [ESP-IDF instructions](examples/esp-idf/01_board_test/)
+- [Arduino instructions](examples/arduino/examples/01_board_test/)
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 🤝 Support
 
-## Name
-Choose a self-explaining name for your project.
+For product usage, hardware, or order questions, contact [Waveshare support](https://service.waveshare.com/) and specify the LS customization, display resolution, example, and framework version.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 📄 License
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+First-party code is licensed under the [Apache License 2.0](LICENSE), Copyright 2026 Waveshare. Bundled third-party files retain their own licenses and copyright notices; see the [library inventory](examples/arduino/libraries/README.md).

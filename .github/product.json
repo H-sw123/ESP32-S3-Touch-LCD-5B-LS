@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/waveshareteam/esp32-repo-template/v1/schema/product.schema.json",
+  "product": "ESP32-S3-Touch-LCD-5-LS",
+  "product_url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-5.htm",
+  "tier": 0,
+  "target": "esp32s3",
+  "esp_idf": {
+    "versions": [
+      "v5.5.5",
+      "v6.1"
+    ]
+  },
+  "arduino": {
+    "core": "3.3.12",
+    "fqbn": "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=huge_app,USBMode=hwcdc,CDCOnBoot=cdc"
+  },
+  "board_manager": {
+    "board": "esp32_s3_touch_lcd_5_ls"
+  },
+  "overrides": {
+    "ci_routing": {
+      "build_override_patterns": [
+        "examples/common/**",
+        "examples/esp-idf/components/waveshare_esp_boards/**"
+      ],
+      "ignore_build_patterns": [
+        "examples/esp-idf/components/TOUCH/**"
+      ]
+    },
+    "markdown_audit": {
+      "exclude_patterns": [
+        ".cache/**",
+        "releases/dist/**",
+        "release-artifacts/**",
+        "release-downloads/**",
+        "release-dist/**"
+      ],
+      "classification_rules": [
+        {
+          "patterns": [
+            "examples/arduino/libraries/board_config/**",
+            "examples/arduino/libraries/README*.md"
+          ],
+          "category": "first_party_customer"
+        }
+      ]
+    }
+  }
+}

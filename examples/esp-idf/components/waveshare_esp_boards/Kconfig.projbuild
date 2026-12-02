@@ -1,0 +1,6 @@
+config ESP_BOARD_ESP32_S3_TOUCH_LCD_5_LS
+    bool
+    default y
+config ESP_BOARD_NAME
+    string
+    default "esp32_s3_touch_lcd_5_ls"

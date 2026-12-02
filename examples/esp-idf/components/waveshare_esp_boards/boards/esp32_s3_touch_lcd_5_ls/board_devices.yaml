@@ -1,0 +1,60 @@
+devices:
+  # Deferred until the CH422G product power/reset sequence is complete.
+  - name: display_lcd
+    type: display_lcd
+    sub_type: rgb
+    chip: generic_rgb
+    init_skip: true
+    config:
+      need_reset: true
+      bits_per_pixel: 16
+      frame_format: RGB565_LE
+      rgb_panel_config:
+        clk_src: LCD_CLK_SRC_DEFAULT
+        data_width: 16
+        in_color_format: LCD_COLOR_FMT_RGB565
+        out_color_format: LCD_COLOR_FMT_RGB565
+        num_fbs: 3
+        bounce_buffer_size_px: 10240
+        hsync_gpio_num: 46
+        vsync_gpio_num: 3
+        de_gpio_num: 5
+        pclk_gpio_num: 7
+        disp_gpio_num: -1
+        data_gpio_nums: [14, 38, 18, 17, 10, 39, 0, 45, 48, 47, 21, 1, 2, 42, 41, 40]
+        timings:
+          # Official 5-inch Demo, EXAMPLE_USE_1024_600_LCD timing branch.
+          pclk_hz: 28000000
+          h_res: 1024
+          v_res: 600
+          hsync_pulse_width: 20
+          hsync_back_porch: 140
+          hsync_front_porch: 80
+          vsync_pulse_width: 5
+          vsync_back_porch: 18
+          vsync_front_porch: 20
+          flags: {pclk_active_neg: true}
+        flags: {fb_in_psram: true}
+  - name: lcd_touch
+    type: lcd_touch
+    sub_type: i2c
+    chip: gt911
+    init_skip: true
+    dependencies:
+      espressif/esp_lcd_touch_gt911: "1.2.1"
+    config:
+      io_i2c_config:
+        control_phase_bytes: 1
+        lcd_cmd_bits: 16
+        lcd_param_bits: 0
+        scl_speed_hz: 400000
+        flags: {disable_control_phase: true}
+      touch_config:
+        x_max: 1024
+        y_max: 600
+        rst_gpio_num: -1
+        int_gpio_num: -1
+        flags: {swap_xy: false, mirror_x: false, mirror_y: false}
+    peripherals:
+      - i2c_name: i2c_control
+        i2c_addr: [0xba]

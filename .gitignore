@@ -1,0 +1,29 @@
+**/build*/
+**/managed_components/
+**/components/gen_bmgr_codes/
+**/sdkconfig
+**/sdkconfig.old
+**/dependencies.lock
+**/__pycache__/
+.cache/
+releases/dist/
+release-artifacts/
+
+# Template tooling and local release outputs
+.ci-template/
+release-downloads/
+release-dist/
+**/.pytest_cache/
+
+# Local editor and agent state
+**/.vscode/
+**/.idea/
+.claude/
+.cursor/
+.codex/
+.gemini/
+.windsurf/
+.continue/
+.roo/
+.cline/
+.aider*

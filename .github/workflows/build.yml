@@ -1,0 +1,42 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      examples:
+        description: all, an example directory name, or a repo-relative path
+        default: all
+        required: true
+jobs:
+  validate-product:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.3
+      - name: Validate product hardware, inventory and selector
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EXAMPLE_SELECTOR: ${{ inputs.examples }}
+        run: |
+          if [ "$EVENT_NAME" != "workflow_dispatch" ]; then
+            EXAMPLE_SELECTOR=all
+          fi
+          python examples/common/tools/validate_repo.py --selector "$EXAMPLE_SELECTOR"
+      - run: python -m unittest discover -s examples/common/tests -v
+      - run: git diff --check
+  build:
+    needs: validate-product
+    uses: waveshareteam/esp32-repo-template/.github/workflows/build.yml@v1
+    with:
+      examples: ${{ inputs.examples || 'all' }}
+    permissions:
+      contents: write
+    secrets: inherit

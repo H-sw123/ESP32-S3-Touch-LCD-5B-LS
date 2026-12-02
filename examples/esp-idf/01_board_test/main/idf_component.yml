@@ -1,0 +1,8 @@
+dependencies:
+  idf: ">=5.5.5,<=6.2.0"
+  waveshare_esp_boards:
+    path: ../../components/waveshare_esp_boards
+  espressif/esp_lvgl_adapter: "0.7.2"
+  lvgl/lvgl:
+    version: "9.6.0"
+    public: true
